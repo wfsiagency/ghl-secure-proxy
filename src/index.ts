@@ -52,7 +52,7 @@ app.addHook('onRequest', async (request: FastifyRequest, reply: FastifyReply) =>
   }
   const key = request.headers['x-proxy-api-key'];
   if (!key || key !== PROXY_API_KEY) {
-    reply.code(401).send({ error: 'Unauthorized', message: 'Valid X-Proxy-API-Key header required' });
+    return reply.code(401).send({ error: 'Unauthorized', message: 'Valid X-Proxy-API-Key header required' });
   }
 });
 
